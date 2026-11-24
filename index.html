@@ -532,10 +532,10 @@ html{scroll-behavior:smooth}
               <span style="font-size:12px;color:#95ff80">FINAL STEP</span>
             </div>
             <div style="background:#233134;border:1px solid {{ submission.border }};padding:24px;display:flex;flex-direction:column;gap:20px;min-width:0">
-              <p style="margin:0;color:#d3dcde">Keep your release in Xsolla F2P and send the organizers a backup of the same version. Google Forms collects your team and game details; your ZIP is saved to the organizers’ Google Drive and linked to your response. You can submit the backup even if your Xsolla upload failed: select the matching upload status in the form.</p>
+              <p style="margin:0;color:#d3dcde">Keep your release in Xsolla F2P and send the organizers a backup of the same version. Upload your ZIP to the shared Google Drive folder, then submit your team and game details in Airtable with a link to that specific ZIP. You can submit the backup even if your Xsolla upload failed: select the matching upload status in the form.</p>
               <div>
                 <h3 style="margin:0 0 10px;font-size:18px">1. Prepare one ZIP per version and platform</h3>
-                <p style="margin:0 0 12px;color:#d3dcde;overflow-wrap:anywhere">Name it <code>Jam_Team_Game_Version_Platform.zip</code>, for example <code>Jam2026_Nova_Starfall_1.0_Windows.zip</code>. Maximum: 10 GB per ZIP. Submit Windows and macOS separately.</p>
+                <p style="margin:0 0 12px;color:#d3dcde;overflow-wrap:anywhere">Name it <code>Jam_Team_Game_Version_Platform.zip</code>, for example <code>Jam2026_Nova_Starfall_1.0_Windows.zip</code>. Submit Windows and macOS separately.</p>
                 <pre style="margin:0;padding:16px;background:#141d1f;color:#d3dcde;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.7">Jam_Team_Game_Version_Platform.zip
 ├── build/                 Complete playable build
 ├── media/
@@ -552,17 +552,23 @@ html{scroll-behavior:smooth}
                 <li><strong>Check the package:</strong> extract the ZIP into a new folder and launch the game on its target OS. Confirm that the build, artwork and README are included and that the version matches your form response.</li>
               </ul>
               <div>
-                <h3 style="margin:0 0 10px;font-size:18px">2. Complete the form and attach your ZIP</h3>
-                <p style="margin:0;color:#d3dcde">Sign in to Google. Enter your team name, contact email, game title, jam name and edition, version, platform, game engine and start file path. Choose Unity, Unreal Engine or Other (including Godot). Add your non-secret Xsolla account/user ID and project ID if available, choose your Xsolla upload status, and attach the ZIP under “Package ZIP”. An upload report is optional; remove secrets before including it.</p>
+                <h3 style="margin:0 0 10px;font-size:18px">2. Upload your ZIP to Google Drive</h3>
+                <p style="margin:0 0 12px;color:#d3dcde">Open the shared folder below and sign in to Google if prompted. Choose <strong>New → File upload</strong> or drag your ZIP into the folder. Wait until the upload is complete. Select your ZIP, choose <strong>Share → Copy link</strong>, and keep that link for the form. Copy the link to the ZIP file, not the folder. Use a unique filename and upload a new ZIP for each version; do not replace another team’s files.</p>
+                <a class="xq-btn" href="https://drive.google.com/drive/folders/1fg2eKL1p2SlPey1_H4k4zu1-GTJRgy1A" target="_blank" rel="noopener" style="display:inline-flex;background:#80EAFF;color:#141d1f;text-decoration:none;font-weight:600;padding:14px 22px">Open the shared upload folder ↗</a>
+                <p style="margin:12px 0 0;color:#ffc380"><strong>Shared-folder test:</strong> everyone with this folder link can see and edit its contents. Upload only material you agree to share with other test participants. Do not change or delete another team’s files.</p>
+              </div>
+              <div>
+                <h3 style="margin:0 0 10px;font-size:18px">3. Complete the Airtable form</h3>
+                <p style="margin:0;color:#d3dcde">Enter your team name, contact email, game title, jam name and edition, version, platform, game engine and start file path. Choose Unity, Unreal Engine or Other (including Godot). Add your non-secret Xsolla account/user ID and project ID if available, choose your Xsolla upload status, and paste your file link into <strong>Package ZIP link</strong>. Package size is optional. Confirm permission to provide the build and media to the organizers and Xsolla Player. Upload the ZIP to Drive before submitting the form.</p>
               </div>
               <p style="margin:0;color:#ffc380">Never include API keys, passwords or login tokens in the ZIP, screenshots or form. Your Xsolla ID is not your Build Loader API key.</p>
-              <a class="xq-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdvLSfuZLMQ3hLXP8kKzGknCCk356bOXrG2ZvMpLlRCzmfjBA/viewform" target="_blank" rel="noopener" style="align-self:flex-start;display:inline-flex;background:#80EAFF;color:#141d1f;text-decoration:none;font-weight:600;padding:14px 22px">Open the submission form ↗</a>
+              <a class="xq-btn" href="https://airtable.com/appq254qpBez2jhLs/pageesonRh96TBGCC/form" target="_blank" rel="noopener" style="align-self:flex-start;display:inline-flex;background:#80EAFF;color:#141d1f;text-decoration:none;font-weight:600;padding:14px 22px">Open the Airtable submission form ↗</a>
               <div>
-                <h3 style="margin:0 0 10px;font-size:18px">3. Confirm the handoff</h3>
-                <p style="margin:0;color:#d3dcde">Click Submit in Google Forms and wait for “Your response has been recorded.” Then return here and mark this step done. Opening the form or selecting a file does not submit it. For a new build version, send a new response and ZIP. Keep your local copy until the organizers finish their review.</p>
+                <h3 style="margin:0 0 10px;font-size:18px">4. Confirm the handoff</h3>
+                <p style="margin:0;color:#d3dcde">Click Submit in Airtable and wait for “Thank you for submitting the form!” Then return here and mark this step done. Uploading the ZIP to Drive alone does not submit your application; you must also submit the Airtable form. For a new build version, send a new response and ZIP. Keep your local copy until the organizers finish their review.</p>
               </div>
               <button class="xq-btn" type="button" onClick="{{ submission.toggle }}" aria-pressed="{{ submission.done }}" aria-label="{{ submission.label }}" style="align-self:flex-start;background:transparent;color:#95ff80;border:1.5px solid #95ff80;padding:12px 18px;font:600 14px 'Aktiv Grotesk',system-ui,sans-serif;cursor:pointer">{{ submission.done ? 'Submitted — marked done' : 'I submitted the form and ZIP' }}</button>
-              <p style="margin:0;font-size:13px;color:#9fb0b3">This checklist is saved in your browser. It does not verify the Google Forms response or confirm acceptance into Xsolla Player.</p>
+              <p style="margin:0;font-size:13px;color:#9fb0b3">This checklist is saved in your browser. It does not verify the Airtable response or confirm acceptance into Xsolla Player.</p>
             </div>
           </section>
 
@@ -1058,7 +1064,7 @@ class Component extends DCLogic {
       { title: 'Claude Code skill', text: 'Claude runs Build Loader on this computer, so the game must be built for Windows. Keep the game path in Latin letters, under 260 characters.' },
       { title: 'Installer', text: 'Two installers: a small web installer that needs internet and a standalone one that works offline.' }
     ];
-    var submission = manual('s1', 'Submit your game to the organizers', 'Mark this step done only after Google Forms confirms: Your response has been recorded.');
+    var submission = manual('s1', 'Submit your game to the organizers', 'Mark this step done only after Airtable confirms: Thank you for submitting the form!');
     var _all = register.concat(prepare, upload, verify, [submission]);
     _all.forEach(function (it, i) {
       var failed = it.isAuto && it.pill === 'Check failed', manualMark = it.isAuto && it.pill === 'Marked manually';
