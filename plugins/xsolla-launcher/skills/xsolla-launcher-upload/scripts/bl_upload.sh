@@ -11,16 +11,16 @@
 #   --platform auto|mac|win|both  target OS of the build (default auto = detected from the files)
 #   --loader <BuildLoader.zip|dir> default: auto-discovered (unpacked copy, then *build*loader*.zip in Downloads/Desktop)
 #   --descr "<text>"     build description (default: "<name> [<platform>] <timestamp>"), max 512 chars
-#   --stage draft|none   draft = --set-build-on-test (default); none = no stage flag
+#   --stage published|draft|none   published = --set-build-on-master (default, visible to players); draft = --set-build-on-test (testers only); none = no stage flag
 #   --workdir <dir>      default: ~/xsolla_builds (Latin letters/digits, no spaces)
 #   --ignore <json>      ignore list {"ignoring_files": [...]} -> --ignore-file-path + --use-ignore-file
 #   --prepare-only       unpack/validate/report, do not call Build Loader
 #   --retry-count 1..10  --retry-timeout 10..60  --chunk-size 10mb..500mb   passed to Build Loader (bad networks)
 # Output: progress lines, "SUMMARY key=value" lines, final "RESULT: SUCCESS|FAILED: ..." line; exit 0 / 1.
-# Publishing to players (--set-build-on-master) is deliberately not supported: it is a decision made in Free to Play account.
+# Default stage is Published: the build is visible to players. Use --stage draft to keep it for testers only.
 
 set -u
-LOADER=""; GAME_IN=""; GAME_MAC=""; GAME_WIN=""; NAME=""; DESCR=""; STAGE="draft"; PLATFORM="auto"
+LOADER=""; GAME_IN=""; GAME_MAC=""; GAME_WIN=""; NAME=""; DESCR=""; STAGE="published"; PLATFORM="auto"
 WORKDIR="$HOME/xsolla_builds"; IGNORE=""; PREP_ONLY=0; RETRY_COUNT=""; RETRY_TIMEOUT=""; CHUNK=""
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -67,7 +67,7 @@ if [ -z "$NAME" ]; then
 fi
 SLUG=$(printf '%s' "$NAME" | LC_ALL=C tr -c 'A-Za-z0-9_-' '_' | sed 's/__*/_/g; s/^_//; s/_$//')
 [ -n "$SLUG" ] || SLUG="game"
-[ "$STAGE" = "draft" ] || [ "$STAGE" = "none" ] || fail "--stage must be draft or none"
+[ "$STAGE" = "published" ] || [ "$STAGE" = "draft" ] || [ "$STAGE" = "none" ] || fail "--stage must be published, draft or none"
 [ "$PREP_ONLY" -eq 1 ] || [ -n "${XSOLLA_BL_API_KEY:-}" ] || \
   fail "XSOLLA_BL_API_KEY is empty (Free to Play account (sign in at xsolla.com/for/free-to-play-pc) > your game > Set up > Builds > Game builds > API key)"
 is_safe_path "$WORKDIR" || fail "workdir must be Latin letters/digits without spaces: $WORKDIR (use --workdir)"
@@ -303,6 +303,7 @@ fi
 
 set -- --update --game-path "$GAMEDIR" --descr "$DESCR" --no-progressbar
 [ "$STAGE" = "draft" ] && set -- "$@" --set-build-on-test
+[ "$STAGE" = "published" ] && set -- "$@" --set-build-on-master
 if [ -n "$IGNORE" ]; then [ -f "$IGNORE" ] || fail "ignore list not found: $IGNORE"; set -- "$@" --ignore-file-path "$IGNORE" --use-ignore-file; fi
 [ -z "$RETRY_COUNT" ] || set -- "$@" --retry-count "$RETRY_COUNT"
 [ -z "$RETRY_TIMEOUT" ] || set -- "$@" --retry-timeout "$RETRY_TIMEOUT"

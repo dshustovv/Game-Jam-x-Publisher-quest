@@ -141,7 +141,7 @@ html{scroll-behavior:smooth}
     <div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:24px">
       <span style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:none;color:#80EAFF">Game Jam x Xsolla F2P</span>
       <h1 style="margin:0;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:clamp(36px,5.4vw,68px);line-height:1.04;letter-spacing:-0.03em;color:#FFFFFF;text-wrap:balance">Get your jam build into the Xsolla Player</h1>
-      <p style="margin:0;font-size:19px;line-height:1.5;color:#d3dcde;max-width:520px">Thirteen steps take your game from a ZIP archive to a Draft build and a backup package submitted to the organizers. Claude Code does the upload for you: add one skill, follow Claude’s instructions and tick the steps as you go.</p>
+      <p style="margin:0;font-size:19px;line-height:1.5;color:#d3dcde;max-width:520px">Thirteen steps take your game from a ZIP archive to a Published build and a backup package submitted to the organizers. Claude Code does the upload for you: add one skill, follow Claude’s instructions and tick the steps as you go.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <a class="xq-btn" href="#quest" style="background:#80EAFF;color:#141d1f;text-decoration:none;font-weight:600;font-size:16px;padding:16px 28px;border-radius:0">Start the Battle Path</a>
         <a class="xq-btn" href="#how" style="background:transparent;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;padding:14.5px 26px;border-radius:0;border:1.5px solid #546a6f">See how it works</a>
@@ -176,7 +176,7 @@ html{scroll-behavior:smooth}
       <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:150px"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#95ff80;color:#141d1f">13</span><span style="color:#d3dcde">steps on the Battle Path</span></div>
       <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:150px"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#ffc380;color:#141d1f">2</span><span style="color:#d3dcde">platforms: macOS and Windows</span></div>
       <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:150px"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#e84f30;color:#ffffff">1</span><span style="color:#d3dcde">API key per game</span></div>
-      <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:150px"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#80EAFF;color:#141d1f">0</span><span style="color:#d3dcde">players affected: builds stay in Draft</span></div>
+      <div class="xq-card xq-reveal" style="background:#233134;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:150px"><span style="align-self:flex-start;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:40px;line-height:1;letter-spacing:-0.03em;padding:8px 16px;background:#80EAFF;color:#141d1f">1</span><span style="color:#d3dcde">Published build per game and platform</span></div>
     </div>
   </section>
 
@@ -205,7 +205,7 @@ html{scroll-behavior:smooth}
         <span class="xq-num" style="background:#e84f30;color:#ffffff">03</span>
         <div style="display:flex;flex-direction:column;gap:12px">
         <h3 style="margin:0;font-family:'Pilat Wide',system-ui,sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.015em">Upload</h3>
-        <div style="display:flex;flex-direction:column;gap:8px;color:#d3dcde"><span style="display:block"><b style="color:{{ macLabel }}">macOS:</b> Add the skill to Claude Code, then follow Claude’s instructions: give it your .app, the name and the key. It checks the build, then sends it to Draft.</span><span style="display:block"><b style="color:{{ winLabel }}">Windows:</b> Add the skill to Claude Code, then follow Claude’s instructions: give it your game folder, the name and the key. It checks the build, then sends it to Draft.</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;color:#d3dcde"><span style="display:block"><b style="color:{{ macLabel }}">macOS:</b> Add the skill to Claude Code, then follow Claude’s instructions: give it your .app, the name and the key. It checks the build, then uploads it and sets it to Published.</span><span style="display:block"><b style="color:{{ winLabel }}">Windows:</b> Add the skill to Claude Code, then follow Claude’s instructions: give it your game folder, the name and the key. It checks the build, then uploads it and sets it to Published.</span></div>
         </div>
       </div>
       <div class="xq-card xq-reveal" style="--s:#80EAFF;background:#233134;padding:28px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-start;gap:20px">
@@ -575,8 +575,8 @@ html{scroll-behavior:smooth}
           <sc-if value="{{ hasTicket }}" hint-placeholder-val="{{ false }}">
             <div class="xq-drop" style="display:flex;align-items:stretch;background:linear-gradient(135deg,#80EAFF 0%,#9580FF 100%);color:#141d1f;border-radius:0;box-shadow:0 24px 56px rgba(0,0,0,.55),0 0 0 4px rgba(128,234,255,.18);overflow:hidden">
               <div style="flex:1;min-width:0;padding:24px 26px;display:flex;flex-direction:column;gap:6px">
-                <span style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">Draft Ticket</span>
-                <span style="font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,28px);line-height:1.12;letter-spacing:-0.02em;text-wrap:balance">Your build is in Xsolla Draft</span>
+                <span style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase">Published Ticket</span>
+                <span style="font-family:'Pilat Wide',system-ui,sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,28px);line-height:1.12;letter-spacing:-0.02em;text-wrap:balance">Your build is Published in Xsolla</span>
                 <span style="font-size:15px;font-weight:600;word-break:break-word">{{ ticketGame }}</span>
                 <span style="font-size:13px;opacity:.8">{{ ticketRoute }}</span>
               </div>
@@ -655,7 +655,7 @@ html{scroll-behavior:smooth}
   <footer style="border-top:1px solid #33454a">
     <div style="max-width:1200px;margin:0 auto;padding:28px 32px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:#9fb0b3;font-size:13px">
       <span>Game Jam x Xsolla F2P. Based on Build Loader 1.23.0.</span>
-      <span>Publishing a build to players is not part of this Battle Path.</span>
+      <span>Publishing the launcher installer to players is a separate step after this Battle Path.</span>
     </div>
   </footer>
 </div>
@@ -748,13 +748,13 @@ var XQ_ITEMS = { r1: 50, r2: 50, r3: 100, p1: 100, p2: 100, p3: 50, u1: 50, u2: 
 var XQ_STAGES = [
   { k: 'R', ids: ['r1', 'r2', 'r3'], name: 'Free to Play account', ach: 'First Steps', cls: 'xq-ch0' },
   { k: 'A', ids: ['p1', 'p2', 'p3'], name: 'Launcher Key', ach: 'Key Keeper', cls: 'xq-ch1' },
-  { k: 'B', ids: ['u1', 'u2', 'u3'], name: 'Draft Build', ach: 'Draft Dropper', cls: 'xq-ch2' },
-  { k: 'C', ids: ['v1', 'v2', 'v3'], name: 'Installer-Ready', ach: 'Draft Ready', cls: 'xq-ch3' }
+  { k: 'B', ids: ['u1', 'u2', 'u3'], name: 'Published Build', ach: 'Build Publisher', cls: 'xq-ch2' },
+  { k: 'C', ids: ['v1', 'v2', 'v3'], name: 'Installer-Ready', ach: 'Live Build', cls: 'xq-ch3' }
 ];
 var XQ_TOTAL = Object.values(XQ_ITEMS).reduce(function (sum, xp) { return sum + xp; }, 0);
 function guessOs() { try { return /win/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '') ? 'win' : 'mac'; } catch (e) { return 'mac'; } }
-var DEMO_LINES = ['> /xsolla-launcher-upload', 'Build Loader found in Downloads', 'API key accepted', 'Game: My Jam Game (game.zip)', 'Platform: __P__', 'Checking the build...', 'Uploading to Draft...', 'Upload finished', 'Build is in the Draft list', 'Next: set the start file in Free to Play account'];
-var DEMO_CHECKS = [['Build Loader found', 1], ['API key accepted', 2], ['Game and name read', 3], ['Platform matches your scenario', 4], ['Build checked', 5], ['Game uploaded to Draft', 7], ['Build listed in Draft', 8]];
+var DEMO_LINES = ['> /xsolla-launcher-upload', 'Build Loader found in Downloads', 'API key accepted', 'Game: My Jam Game (game.zip)', 'Platform: __P__', 'Checking the build...', 'Uploading and publishing...', 'Upload finished', 'Build is Published', 'Next: set the start file in Free to Play account'];
+var DEMO_CHECKS = [['Build Loader found', 1], ['API key accepted', 2], ['Game and name read', 3], ['Platform matches your scenario', 4], ['Build checked', 5], ['Game uploaded and Published', 7], ['Build listed as Published', 8]];
 var XQ_RANKS = [[0, 'Jam Rookie'], [200, 'Scout'], [450, 'Build Crafter'], [800, 'Release Master'], [1100, 'Launcher Legend']];
 class Component extends DCLogic {
   constructor(props) {
@@ -955,7 +955,7 @@ class Component extends DCLogic {
     var c3 = !!typed && norm(f.game_name) === typed && norm(f.descr).indexOf(typed) === 0;
     var bytes = parseInt(f.game_bytes, 10) || 0;
     var exe = !!f.executable && f.executable !== 'none' && f.executable !== 'none|none';
-    var c4 = !!f.game_archive && bytes > 0 && exe && f.update_result === 'success' && f.stage === 'draft';
+    var c4 = !!f.game_archive && bytes > 0 && exe && f.update_result === 'success' && f.stage === 'published';
     var listed = f.build_in_list === 'yes';
     var ts = Date.parse(f.created_utc || ''), age = Date.now() - ts;
     var c7 = !isNaN(ts) && age < 48 * 3600000 && age > -300000;
@@ -969,18 +969,18 @@ class Component extends DCLogic {
         detail: c2 ? 'Xsolla accepted the key ' + f.key_mask + ' (' + keyLen + ' characters).' : 'Build Loader did not accept the key. Copy the API key of this exact game again.' },
       { label: 'Game name matches', state: c3 ? 'ok' : 'fail',
         detail: c3 ? '“' + f.game_name + '” matches the name above.' : (!typed ? 'Type your game name in the field above first.' : 'Receipt says “' + (f.game_name || '') + '”, the field says “' + name.trim() + '”.') },
-      { label: 'Game uploaded to Draft', state: c4 ? 'ok' : 'fail',
-        detail: c4 ? f.game_archive + ' (' + mb + ' MB), platform ' + f.platform + ', start file ' + f.executable + '.' : 'No successful Draft upload with a start file was reported.' },
+      { label: 'Game uploaded and Published', state: c4 ? 'ok' : 'fail',
+        detail: c4 ? f.game_archive + ' (' + mb + ' MB), platform ' + f.platform + ', start file ' + f.executable + '.' : 'No successful Published upload with a start file was reported.' },
       { label: 'Platform matches your scenario', state: c8 ? 'ok' : 'fail',
         detail: c8 ? (os === 'win' ? 'Windows build with a .exe start file.' : 'macOS build with a .app start file.') : ('You picked ' + (os === 'win' ? 'Windows' : 'macOS') + ' but the receipt describes a ' + (f.platform || 'different') + ' build (' + (exeName || 'no start file') + '). Switch the scenario or upload the right build.') },
       { label: 'Build listed by Xsolla', state: listed ? 'ok' : 'soft',
-        detail: listed ? 'The new build appears in Build Loader’s build list.' : 'Not confirmed by the app. Check the Draft row in stage 3.' },
+        detail: listed ? 'The new build appears in Build Loader’s build list.' : 'Not confirmed by the app. Check the Branch column in stage 3.' },
       { label: 'Receipt is untouched', state: intact ? 'ok' : 'fail',
         detail: intact ? 'Integrity code matches.' : 'The integrity code does not match. Paste the receipt exactly as the app printed it.' },
       { label: 'Receipt is fresh', state: c7 ? 'ok' : 'fail',
         detail: c7 ? 'Created ' + f.created_utc + '.' : 'Receipt is older than 48 hours or has no valid date. Run the app again.' }
     ];
-    var summary = f.game_archive ? (f.game_archive + ' (' + mb + ' MB) is in Draft as “' + (f.descr || '') + '”. Start file: ' + (f.executable || '?') + '.') : '';
+    var summary = f.game_archive ? (f.game_archive + ' (' + mb + ' MB) is Published as “' + (f.descr || '') + '”. Start file: ' + (f.executable || '?') + '.') : '';
     return { checks: checks, c1: c1, c2: c2, run: c3 && c4 && c7 && c8, all: c1 && c2 && c3 && c4 && intact && c7 && c8, summary: summary };
   }
   copyText(id, text) {
@@ -1046,14 +1046,14 @@ class Component extends DCLogic {
         manual('u2', 'Drag the file into the Claude Code line',
           'Open Claude Code, then drag the downloaded xsolla-launcher-upload.zip from your Downloads folder into the Claude Code input line and press Enter.'),
         manual('u3', 'Follow Claude’s instructions',
-          'Claude installs the skill, then asks for your game, its name and the API key. The build must be for ' + (M ? 'macOS' : 'Windows') + '. Keep its summary for stage 3 and tick the box when the upload is done.')
+          'Claude installs the skill, then asks for your game, its name and the API key. It uploads the build and sets it to Published, so players of your launcher can get it. The build must be for ' + (M ? 'macOS' : 'Windows') + '. Keep its summary for stage 3 and tick the box when the upload is done.')
       ];
     var verify = [
-      manual('v1', 'Find the build in Draft', 'Game, Set up, Builds, Game builds. Your row shows Branch = draft. The table can lag a minute, so refresh the page.'),
+      manual('v1', 'Check the build is Published', 'Game, Set up, Builds, Game builds. Your row shows Branch = master (Published). The table can lag a minute, so refresh the page. If the row still says draft, click the pen icon, choose Set as published, confirm and click Close.'),
       manual('v2', 'Set the start file',
         M ? 'On the Executable files tab, in the macOS row, enter the start file exactly as Claude’s summary shows it (the name of your .app).'
           : 'On the Executable files tab, in the Windows row, enter the start file exactly as Claude’s summary shows it (for example game.exe). Add redistributables such as VC++ on the Redistributables tab.'),
-      manual('v3', 'Stop before Publish', 'Draft builds are visible to testers only. Publish only after testing, because it reaches real players. ' + (M ? 'On macOS the next step builds one standalone installer.' : 'On Windows the next step builds two installers: web and standalone.'))
+      manual('v3', 'Know what comes next', 'Your build is Published, so players of your launcher can get it. Publishing the launcher itself is a separate step: generate the installer first, test it in Draft and click Publish yourself. ' + (M ? 'On macOS the next step builds one standalone installer.' : 'On Windows the next step builds two installers: web and standalone.'))
     ];
     var scenario = M ? [
       { title: 'Build Loader', text: 'Claude finds BuildLoader.zip for macOS (macOS 12.4 or newer). The tool is Mac/build_loader.' },
@@ -1086,7 +1086,7 @@ class Component extends DCLogic {
     var status = total === 13 ? 'Quest complete. Organizer submission marked done.' : total === 0 ? 'Start with stage 0.' : (13 - total) + ' steps to go.';
     var doneR = cr === 3, doneA = cp === 3, doneB = cu === 3, doneC = cv === 3;
     var palette = { ok: ['Passed', '#80EAFF'], fail: ['Failed', '#e84f30'], soft: ['Not confirmed', '#ffc380'], idle: ['Waiting', '#9fb0b3'] };
-    var labels = ['Build Loader came from Xsolla', 'Real API key accepted', 'Game name matches', 'Game uploaded to Draft', 'Platform matches your scenario', 'Build listed by Xsolla', 'Receipt is untouched', 'Receipt is fresh'];
+    var labels = ['Build Loader came from Xsolla', 'Real API key accepted', 'Game name matches', 'Game uploaded and Published', 'Platform matches your scenario', 'Build listed by Xsolla', 'Receipt is untouched', 'Receipt is fresh'];
     var checks = (v ? v.checks : labels.map(function (l) { return { label: l, state: 'idle', detail: 'Waiting for the receipt.' }; })).map(function (c, i) {
       return { label: c.label, detail: c.detail, pill: palette[c.state][0], color: palette[c.state][1], cls: c.state === 'ok' ? 'xq-row' : '', delay: i * 80 };
     });
@@ -1107,8 +1107,8 @@ class Component extends DCLogic {
         var list = [
           { name: 'First Steps', desc: 'Your Free to Play account is ready and your first project exists.', done: !!op.R, source: 'From chest: Free to Play account' },
           { name: 'Key Keeper', desc: 'The Build Loader is in your Downloads and your API key is saved.', done: !!op.A, source: 'From chest: Launcher Key' },
-          { name: 'Draft Dropper', desc: 'Your game reached the Draft stage through Claude Code.', done: !!op.B, source: 'From chest: Draft Build' },
-          { name: 'Draft Ready', desc: 'The start file is set and the build waits for testers.', done: !!op.C, source: 'From chest: Installer-Ready' },
+          { name: 'Build Publisher', desc: 'Your game was uploaded and set to Published through Claude Code.', done: !!op.B, source: 'From chest: Published Build' },
+          { name: 'Live Build', desc: 'The start file is set and the Published build is ready for players.', done: !!op.C, source: 'From chest: Installer-Ready' },
           { name: 'Release Master', desc: 'You collected 800 XP or more on the Battle Path.', done: xp >= 800, source: 'Special: reach 800 XP' },
           { name: 'Completionist', desc: 'All thirteen steps done and all four chests opened.', done: all13, source: 'Special: finish everything' }
         ];
@@ -1131,9 +1131,9 @@ class Component extends DCLogic {
       scenario: scenario, isMac: M, isWin: !M,
       macBg: M ? '#80EAFF' : 'transparent', macFg: M ? '#141d1f' : '#d3dcde', winBg: !M ? '#80EAFF' : 'transparent', winFg: !M ? '#141d1f' : '#d3dcde',
       setMac: function () { self.setOs('mac'); }, setWin: function () { self.setOs('win'); },
-      ctaText: M ? 'Once your build is in Draft and configured, the next separate step is Launcher, Edit launcher, Settings, Launcher build, Generate. For macOS one standalone installer is built, signed with an Xsolla certificate. Generation can take up to several hours, and it is unstable right now, so installer generation is separate from this quest. Submit your backup package to the organizers in the final step above.'
-                 : 'Once your build is in Draft and configured, the next separate step is Launcher, Edit launcher, Settings, Launcher build, Generate. For Windows two installers are built, a web one and a standalone one, signed with an Xsolla certificate. Generation can take up to several hours, and it is unstable right now, so installer generation is separate from this quest. Submit your backup package to the organizers in the final step above.',
-      ticketRoute: 'Route: Free to Play account, Draft build, ' + (M ? 'macOS standalone installer' : 'Windows web and standalone installers') + '. Admit one game to testing.',
+      ctaText: M ? 'Once your build is Published and configured, the next separate step is Launcher, Edit launcher, Settings, Launcher build, Generate. For macOS one standalone installer is built, signed with an Xsolla certificate. Generation can take up to several hours, and it is unstable right now, so installer generation is separate from this quest. Submit your backup package to the organizers in the final step above.'
+                 : 'Once your build is Published and configured, the next separate step is Launcher, Edit launcher, Settings, Launcher build, Generate. For Windows two installers are built, a web one and a standalone one, signed with an Xsolla certificate. Generation can take up to several hours, and it is unstable right now, so installer generation is separate from this quest. Submit your backup package to the organizers in the final step above.',
+      ticketRoute: 'Route: Free to Play account, Published build, ' + (M ? 'macOS standalone installer' : 'Windows web and standalone installers') + '. Admit one Published game.',
       cloudSay: cloudSay, cloudPop: this.state.cloudPop,
       prepareCount: cp, uploadCount: cu, verifyCount: cv,
       doneCount: total, pct: Math.round(xp / XQ_TOTAL * 100), statusLine: status,

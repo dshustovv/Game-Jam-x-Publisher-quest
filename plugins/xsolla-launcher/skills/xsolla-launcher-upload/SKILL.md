@@ -1,6 +1,6 @@
 ---
 name: xsolla-launcher-upload
-description: Upload a game build to Xsolla Player for the user, end-to-end, from their own terminal (Claude Code) — take their game archive (macOS .app, Windows .exe build, or both), game name and launcher API key; find and run Build Loader, put the build in Draft and bring them to one step before launcher generation (configurable stop point — check, upload, ready or launcher — launcher download and install only on request), telling them exactly what to click in Free to Play account. Use whenever someone wants to upload, deliver, patch or update a game in Xsolla Player / Free to Play account, mentions Build Loader, build_loader, BuildLoader.zip, a launcher API key or "launcher ID", Get installer / launcher build, or writes "загрузи игру в лаунчер Xsolla" — even if they only drop an archive and a key. Without terminal access on the user's machine (claude.ai, Cowork) switch to the step-by-step guide in references/guide_mode.md.
+description: Upload a game build to Xsolla Player for the user, end-to-end, from their own terminal (Claude Code) — take their game archive (macOS .app, Windows .exe build, or both), game name and launcher API key; find and run Build Loader, put the build in Published (visible to players) and bring them to one step before launcher generation (configurable stop point — check, upload, ready or launcher — launcher download and install only on request), telling them exactly what to click in Free to Play account. Use whenever someone wants to upload, deliver, patch or update a game in Xsolla Player / Free to Play account, mentions Build Loader, build_loader, BuildLoader.zip, a launcher API key or "launcher ID", Get installer / launcher build, or writes "загрузи игру в лаунчер Xsolla" — even if they only drop an archive and a key. Without terminal access on the user's machine (claude.ai, Cowork) switch to the step-by-step guide in references/guide_mode.md.
 ---
 
 # Xsolla Player Uploader: upload a game build
@@ -68,8 +68,8 @@ can be regenerated in PA after testing.
 | Stop point | Ends after | Use when |
 |---|---|---|
 | `check` | dry run: build unpacked, platform and start file detected — nothing uploaded | they want to see whether the build is fine first |
-| `upload` | build uploaded to Draft, `RESULT: SUCCESS` | they will do the PA part themselves |
-| **`ready`** (default) | upload + PA checklist up to **one step before Generate installer**: build row in Draft, Executable files filled in | normal case **today** |
+| `upload` | build uploaded and Published, `RESULT: SUCCESS` | they will do the PA part themselves |
+| **`ready`** (default) | upload + PA checklist up to **one step before Generate installer**: build row Published, Executable files filled in | normal case **today** |
 | `launcher` | + Generate installer, Get installer, download/verify/install the launcher | only if the user explicitly asks for it |
 
 Launcher **installer generation is currently unstable**, so by default stop at `ready`: end with "everything is ready
@@ -114,7 +114,7 @@ $env:XSOLLA_BL_API_KEY='<key>'; powershell -NoProfile -ExecutionPolicy Bypass -F
   `<log_dir>/update.raw` (live Build Loader output; becomes masked `update.log` at the end) every 30–60 s and give
   short progress notes. `log_dir` is in the first `SUMMARY` lines.
 - `--init` runs before every `--update`: Build Loader keeps one global config and keys are per game.
-- Stage is **Draft** (`--set-build-on-test`) — testers only. There is deliberately no option for Published.
+- Stage is **Published** by default (`--set-build-on-master`): players of the launcher can get this build. Say this plainly once before the upload and continue, because the user asked for a Published build. If the user wants testers only, use `--stage draft` / `-Stage draft` (`--set-build-on-test`).
 - A new version of the same game goes into the same build folder, so Build Loader sends a **binary patch**.
 - Ignore list for files the game rewrites (saves, settings) — otherwise the launcher re-downloads the whole game:
   `{"ignoring_files": ["saves/profile.dat", "settings.ini"]}` → `--ignore <json>` / `-Ignore <json>`.
@@ -131,11 +131,11 @@ the key of *this* game again. "Default region already exists…" during init is 
 
 For stop point `ready` (default), a short checklist that ends right before generation:
 
-1. **Check**: game → Set up → Builds › Game builds → row `<descr>`, column **Branch** = draft; also listed under
-   *Branches* (the table can lag a minute — refresh). After `--stage none`: pencil → **Set as draft** → confirm → Close.
+1. **Check**: game → Set up → Builds › Game builds → row `<descr>`, column **Branch** = master (Published); also listed under
+   *Branches* (the table can lag a minute — refresh). After `--stage none`, or if the Branch is not the published one: pencil → **Set as published** → confirm → Close.
 2. **Executable files** tab: per OS the start file exactly as in `SUMMARY executable_macos=` / `executable_windows=`
    (e.g. `Sherwood Legend 2.app`, `Game.exe`). Redistributables (VC++ etc.) → *Redistributables* tab.
-3. Ask them to confirm both, then finish: "The build is in Draft and configured — the next step is **Generate
+3. Ask them to confirm both, then finish: "The build is Published and configured — the next step is **Generate
    installer** (Launcher → Edit launcher → Settings → Launcher build → Generate in *Draft*). It's unstable right now,
    so we stop here; ask me when you want to do it."
 
@@ -146,8 +146,7 @@ Only for stop point `launcher` continue with:
    what PA shows and stop; nothing on the user's side fixes it. Windows: web + standalone, macOS: standalone only.
 5. When it's ready: **Get installer** in *Draft* → ask them to paste the link(s) here (step 6).
 
-Always: **Publish** only after testing — build: pencil → **Set as published**; launcher: **Publish** in *Draft*. Both
-reach real players: say so plainly; never do or script it.
+The build is Published at upload. The launcher itself is separate: after Generate installer, test it in *Draft* and click **Publish** in the *Draft* section yourself. That reaches real players: say so plainly and never script it. For testers only, upload with `--stage draft` (pencil → **Set as draft** later).
 
 ## 6. Launcher build: download, check, install (stop point `launcher` only)
 

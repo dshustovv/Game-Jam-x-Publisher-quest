@@ -24,16 +24,16 @@ Facts about Build Loader (options, output, errors) are in `references/build_load
   `bash "$(ls -t ~/Downloads/bl_upload*.sh | head -1)" …` so the newest copy is used whatever its name.
 - **The key is a secret.** It goes into the terminal prompt, not into chat or files. If they pasted it in chat, don't
   repeat it; mention once at the end that it can be regenerated in PA.
-- **Never tell them to Publish** (build *Set as published*, launcher *Publish*) as part of testing — that reaches real
-  players; it's their decision after testing.
+- The build must end up **Published** (pencil → **Set as published** → confirm → Close; Branch shows master). Launcher
+  *Publish* (in the *Draft* section after Generate installer) reaches real players: never script it, it's their decision.
 
 ## Stop point — how far to go (ask once if unclear; default `ready`)
 
 | Stop point | Ends after | Use when |
 |---|---|---|
 | `check` | dry run: build unpacked, platform and start file detected — nothing uploaded | they want to see whether the build is fine first |
-| `upload` | build uploaded to Draft, `RESULT: SUCCESS` | they will do the PA part themselves |
-| **`ready`** (default) | upload + PA checklist up to **one step before Generate installer**: build row in Draft, Executable files filled in | normal case **today** |
+| `upload` | build uploaded and Published, `RESULT: SUCCESS` | they will do the PA part themselves |
+| **`ready`** (default) | upload + PA checklist up to **one step before Generate installer**: build row Published, Executable files filled in | normal case **today** |
 | `launcher` | + Generate installer, Get installer, download/verify/install the launcher | only if the user explicitly asks for it |
 
 Launcher **installer generation is currently unstable**, so by default stop at `ready`: end with "everything is ready
@@ -65,7 +65,7 @@ in their words ("только проверь", "только загрузи", "�
 Deliver `scripts/bl_upload.sh` (Mac) or `scripts/bl_upload.ps1` (Windows) as a downloadable file: in claude.ai /
 Cowork copy it into the output folder with code execution and present it (file card / download link). Tell them to
 save it to **Downloads**. It unpacks the game into a safe path, finds Build Loader in Downloads, fixes the `.app`
-executable bit, checks Rosetta, runs `--init` + `--update` in Draft, masks the key in logs and ends with a `RESULT:`
+executable bit, checks Rosetta, runs `--init` + `--update` as Published (default; `--stage draft` for testers only), masks the key in logs and ends with a `RESULT:`
 line. If you cannot deliver files at all, use Step 4b instead.
 
 In the same message, the commands:
@@ -126,21 +126,21 @@ ditto -x -k "<game archive>" ~/xsolla_builds/game && ls ~/xsolla_builds/game
 ~/xsolla_builds/bl/Mac/build_loader --init --api-key "$XSOLLA_BL_API_KEY" --game-path ~/xsolla_builds/game
 ```
 ```zsh
-~/xsolla_builds/bl/Mac/build_loader --update --game-path ~/xsolla_builds/game --descr "<Game name> v1" --set-build-on-test --no-progressbar
+~/xsolla_builds/bl/Mac/build_loader --update --game-path ~/xsolla_builds/game --descr "<Game name> v1" --set-build-on-master --no-progressbar
 ```
 Windows: `Expand-Archive` both zips into `C:\xsolla_builds\bl` and `C:\xsolla_builds\game`, then
 `C:\xsolla_builds\bl\Win\build_loader.exe --init --api-key $env:XSOLLA_BL_API_KEY --game-path C:\xsolla_builds\game`
-and `… --update --game-path C:\xsolla_builds\game --descr "<Game name> v1" --set-build-on-test --no-progressbar`.
+and `… --update --game-path C:\xsolla_builds\game --descr "<Game name> v1" --set-build-on-master --no-progressbar`.
 Success looks like `Finish … Result: success`. Apple Silicon "Bad CPU type" → Rosetta:
 `softwareupdate --install-rosetta --agree-to-license`.
 
 ## Step 5 — Free to Play account after the upload (one short checklist)
 
-1. Builds › Game builds: a row with their description, **Branch** = draft (also under *Branches*); the table can lag
+1. Builds › Game builds: a row with their description, **Branch** = master (Published) (also under *Branches*); the table can lag
    a minute — refresh.
 2. **Executable files**: for each OS the start file exactly as reported in `SUMMARY executable_macos=` /
    `executable_windows=`.
-3. Stop point `ready` (default): ask them to confirm 1–2 and finish — "the build is in Draft and configured; the next
+3. Stop point `ready` (default): ask them to confirm 1–2 and finish — "the build is Published and configured; the next
    step is **Generate installer** (Launcher → Edit launcher → Settings → Launcher build → Generate in *Draft*). It's
    unstable right now, so we stop here — come back when you want to do it."
    Stop point `launcher`: they click **Generate** (can take hours and currently may fail — if it does, note what PA

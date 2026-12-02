@@ -58,11 +58,11 @@ Stop point: <check|upload|ready|launcher>
 Input: <input_format> → platform <mac|win> (uploaded as this computer's OS)
 Pending: <the other OS's archive and where to upload it — only if two builds were given>
 Start files: macOS <name.app|—>, Windows <name.exe|—>
-Build: "<descr>" in Draft (<size> MB, <seconds> s)          # if uploaded
+Build: "<descr>" in Published (<size> MB, <seconds> s)          # if uploaded
 Logs: <log_dir>
 Next in Free to Play account: <numbered checklist up to the stop point — for `ready` end with
 "next step: Generate installer (currently unstable — do it when you decide)">
 Problem / needed: <only if not SUCCESS: the REASON and the one action that fixes it>
 ```
 
-Never set a build to Published and never press Publish for the launcher — that reaches real players.
+The build goes to Published by default (`--stage draft` for testers only). Never press Publish for the launcher itself — that reaches real players.

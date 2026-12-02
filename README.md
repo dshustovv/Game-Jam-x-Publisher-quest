@@ -1,6 +1,6 @@
 # Game Jam x Publisher quest
 
-Quest for Game Jam participants: get a jam build into Xsolla Player (Draft) with Claude Code.
+Quest for Game Jam participants: get a jam build into Xsolla Player (Published) with Claude Code.
 
 > `src/` and `xsolla-upload.zip` hold the standalone upload app (`Xsolla Upload.command` / `.bat`). It is kept for reference and is no longer part of the quest page.
 

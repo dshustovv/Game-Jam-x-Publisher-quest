@@ -6,18 +6,18 @@
 #   ... -GameWin <zip|dir> -GameMac <zip|dir> -Name "<Game name>"      # one build for both OSes
 # Game input: .zip .7z .rar .tar(.gz) .dmg, a folder, a .app, a portable .exe, or a Windows installer .exe/.msi
 # (.7z/.rar/.dmg/NSIS/MSI need 7-Zip; Inno Setup needs innoextract).
-# Options: -Platform auto|mac|win|both  -Loader <BuildLoader.zip|dir>  -Descr "<text>"  -Stage draft|none
+# Options: -Platform auto|mac|win|both  -Loader <BuildLoader.zip|dir>  -Descr "<text>"  -Stage published|draft|none
 #          -WorkDir C:\xsolla_builds  -Ignore <json>  -PrepareOnly
 #          -RetryCount 1..10  -RetryTimeout 10..60  -ChunkSize 10mb..500mb   (passed to Build Loader; bad networks)
 # Output: progress lines, "SUMMARY key=value" lines, final "RESULT: SUCCESS|FAILED: ..." line; exit 0/1.
-# Publishing to players (--set-build-on-master) is deliberately not supported.
+# Default stage is Published (--set-build-on-master): the build is visible to players. -Stage draft keeps it for testers only.
 # Note: Windows file systems have no Unix "executable" bit — upload macOS builds from a Mac when possible.
 
 param(
   [string]$Game = "", [string]$GameMac = "", [string]$GameWin = "",
   [ValidateSet("auto", "mac", "win", "both")][string]$Platform = "auto",
   [string]$Loader = "", [string]$Name = "", [string]$Descr = "",
-  [ValidateSet("draft", "none")][string]$Stage = "draft",
+  [ValidateSet("published", "draft", "none")][string]$Stage = "published",
   [string]$WorkDir = "C:\xsolla_builds", [string]$Ignore = "", [switch]$PrepareOnly,
   [string]$RetryCount = "", [string]$RetryTimeout = "", [string]$ChunkSize = ""
 )
@@ -227,6 +227,7 @@ if ($r[0] -ne 0 -or ($r[1] -ne "?" -and $r[1] -ne "success")) {
 }
 $a = @("--update", "--game-path", $GameDir, "--descr", $Descr, "--no-progressbar")
 if ($Stage -eq "draft") { $a += "--set-build-on-test" }
+if ($Stage -eq "published") { $a += "--set-build-on-master" }
 if ($Ignore) { if (-not (Test-Path $Ignore)) { Fail "ignore list not found: $Ignore" }; $a += @("--ignore-file-path", $Ignore, "--use-ignore-file") }
 if ($RetryCount) { $a += @("--retry-count", $RetryCount) }
 if ($RetryTimeout) { $a += @("--retry-timeout", $RetryTimeout) }
