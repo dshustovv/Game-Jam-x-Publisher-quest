@@ -13,7 +13,7 @@ Download `xsolla-launcher-upload.zip`, drag the file into the Claude Code input 
 
 The skill does not print a receipt: Claude reports the result in chat and participants tick the quest steps by hand.
 
-The skill can check an optional `media/` folder (cover, icon, logo, screenshots, README.txt) and prints a checklist for the launcher game page; Build Loader itself uploads only game files.
+The skill can check an optional `media/` folder (cover, icon, logo, screenshots, README.txt), make resized copies in `media/ready/` (`media_adapt.py`, needs Pillow), offer a `README.txt` template and print a checklist for the launcher game page; Build Loader itself uploads only game files.
 
 The plugin lives in `plugins/xsolla-launcher/`, the marketplace file in `.claude-plugin/marketplace.json`.
 

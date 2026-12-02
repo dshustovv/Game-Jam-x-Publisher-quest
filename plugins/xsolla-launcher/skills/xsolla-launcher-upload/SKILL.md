@@ -165,13 +165,24 @@ media/  cover.png|jpg  icon.png  logo.png  screenshots/  README.txt  (covers/ op
    `python3 "<skill-dir>/scripts/media_check.py" --dir "<media>"`. It prints `OK|WARN|MISSING <item>: …` and a final
    `MEDIA_RESULT: OK|WARNINGS|MISSING`. Report the warnings in plain words and which file would fix each; sizes come
    from the `game-media-requirements` skill. Never resize or upscale their art without being asked.
+   If `README.txt` is missing, offer to create it from `references/media_README_template.txt`: ask for each field, do
+   not invent descriptions, and write the file only after they answered.
+   Offer ready-to-upload copies: `python3 "<skill-dir>/scripts/media_adapt.py" --dir "<media>"` writes
+   `<media>/ready/` (launcher_background_1920x1080.jpg, game_logo.png, content_tile_1120x630.jpg,
+   content_image_1920x1080.jpg, icon_256x256.png, screenshots/shot_N_1920x1080.jpg). It centre-crops, never
+   stretches (a too-small picture is skipped and you say which new size is needed) and never touches the originals.
+   It needs Pillow: on `NEED_PILLOW` (exit 2) ask first, then rerun with `--install-pillow`.
 2. After the upload, give a checklist with their real file names (Free to Play account → Distribution → Launcher →
    Edit launcher → Games → Set up your game):
-   - **Game page customization**: Background image ← `cover`; Game logos ← `logo`. The form shows the exact sizes.
+   - **Game page customization**: Background image ← `ready/launcher_background_1920x1080.jpg` (or `cover`); Game logos ←
+     `ready/game_logo.png` (or `logo`). The Xsolla docs give no sizes for these two: tell them to compare with the hint in
+     the form, and offer to adapt again if it differs.
    - **Game info** (per language, English is required): About the game ← the short description from `README.txt`;
      Development studio ← team name; Link to game trailer ← the YouTube link; Minimum / Recommended system
      requirements ← the lines from `README.txt`. Print these texts ready to paste.
-   - **Content** (optional): News, Image or Video tiles; images are 1120x630 (tile) or 1920x1080 (highlighted / popup).
+   - **Content** (optional): News, Image or Video tiles; images are 1120x630 (tile, `ready/content_tile_1120x630.jpg`) or 1920x1080 (highlighted / popup,
+     `ready/content_image_1920x1080.jpg`).
+   - **Icons** (launcher level, Settings → UI customization → Icons): App icons ← `ready/icon_256x256.png`.
    - Save changes. They reach players only after the launcher is published; say that in one line.
 3. The **Executable files** tab is only for the start file and launch arguments, not for pictures.
 4. If a field is missing from `README.txt`, say which one and let them write it; do not invent descriptions.
