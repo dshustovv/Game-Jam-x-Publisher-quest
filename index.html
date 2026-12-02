@@ -541,6 +541,7 @@ html{scroll-behavior:smooth}
 ├── media/
 │   ├── cover.png          Main cover artwork
 │   ├── icon.png           Game icon, if available
+│   ├── logo.png           Game logo on a transparent background, if available
 │   ├── covers/            Additional covers, if available
 │   └── screenshots/       Gameplay screenshots
 └── README.txt             Description and launch instructions</pre>
@@ -1046,14 +1047,15 @@ class Component extends DCLogic {
         manual('u2', 'Drag the file into the Claude Code line',
           'Open Claude Code, then drag the downloaded xsolla-launcher-upload.zip from your Downloads folder into the Claude Code input line and press Enter.'),
         manual('u3', 'Follow Claude’s instructions',
-          'Claude installs the skill, then asks for your game, its name and the API key. It uploads the build and sets it to Published, so players of your launcher can get it. The build must be for ' + (M ? 'macOS' : 'Windows') + '. Keep its summary for stage 3 and tick the box when the upload is done.')
+          'Claude installs the skill, then asks for your game, its name and the API key. It uploads the build and sets it to Published, so players of your launcher can get it. Tell Claude where your media folder is (cover, icon, logo, screenshots, README.txt) and it checks the files. The build must be for ' + (M ? 'macOS' : 'Windows') + '. Keep its summary for stage 3 and tick the box when the upload is done.')
       ];
     var verify = [
       manual('v1', 'Check the build is Published', 'Game, Set up, Builds, Game builds. Your row shows Branch = master (Published). The table can lag a minute, so refresh the page. If the row still says draft, click the pen icon, choose Set as published, confirm and click Close.'),
       manual('v2', 'Set the start file',
         M ? 'On the Executable files tab, in the macOS row, enter the start file exactly as Claude’s summary shows it (the name of your .app).'
           : 'On the Executable files tab, in the Windows row, enter the start file exactly as Claude’s summary shows it (for example game.exe). Add redistributables such as VC++ on the Redistributables tab.'),
-      manual('v3', 'Know what comes next', 'Your build is Published, so players of your launcher can get it. Publishing the launcher itself is a separate step: generate the installer first, test it in Draft and click Publish yourself. ' + (M ? 'On macOS the next step builds one standalone installer.' : 'On Windows the next step builds two installers: web and standalone.'))
+      manual('v3', 'Fill in the launcher game page',
+        'Game, Set up. In Game page customization upload your background (media/cover) and game logo (media/logo). In Game info enter About the game, the trailer link and the system requirements from media/README.txt, then Save changes. Claude prints this list with your file names after the upload. Players see it once the launcher is published. ' + (M ? 'On macOS the installer step builds one standalone installer.' : 'On Windows the installer step builds two installers: web and standalone.'))
     ];
     var scenario = M ? [
       { title: 'Build Loader', text: 'Claude finds BuildLoader.zip for macOS (macOS 12.4 or newer). The tool is Mac/build_loader.' },

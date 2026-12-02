@@ -29,6 +29,7 @@ Build Loader is a native macOS/Windows program; it must run on the user's machin
 |---|---|
 | Game build | `.zip`, `.7z`, `.rar`, `.tar(.gz)`, `.dmg`, a folder, a `.app`, a portable single `.exe`, or a Windows **installer** `.exe`/`.msi`. For a two-OS release: one input per OS. If they give only a file name, find it: `find ~/Desktop ~/Downloads ~/Documents -maxdepth 3 -iname '<name>*'` (Spotlight `mdfind` misses unindexed folders) |
 | Game name | used in the build description and work folder |
+| Media folder (optional) | cover, icon, logo, screenshots, `README.txt`, kept outside the game folder; see section 5b |
 | **API key** | Sign in at https://xsolla.com/for/free-to-play-pc/account/login, then PA → project → **Launcher** → **Edit launcher** → **Games** → **Set up** next to the game → **Builds › Game builds** → **API key (launcher ID)**. One key per game in PA; if the game does not exist yet they add it first (Edit launcher → Games) |
 
 **Input formats** — the script handles them and reports `SUMMARY input_format=`:
@@ -135,18 +136,45 @@ For stop point `ready` (default), a short checklist that ends right before gener
    *Branches* (the table can lag a minute — refresh). After `--stage none`, or if the Branch is not the published one: pencil → **Set as published** → confirm → Close.
 2. **Executable files** tab: per OS the start file exactly as in `SUMMARY executable_macos=` / `executable_windows=`
    (e.g. `Sherwood Legend 2.app`, `Game.exe`). Redistributables (VC++ etc.) → *Redistributables* tab.
-3. Ask them to confirm both, then finish: "The build is Published and configured — the next step is **Generate
+3. If they gave a media folder (or ask for it): the launcher game page, see section 5b.
+4. Ask them to confirm, then finish: "The build is Published and configured — the next step is **Generate
    installer** (Launcher → Edit launcher → Settings → Launcher build → Generate in *Draft*). It's unstable right now,
    so we stop here; ask me when you want to do it."
 
 Only for stop point `launcher` continue with:
 
-4. **Generate installer** (once; again after changing launcher name, icon or OS list): Launcher → Edit launcher →
+5. **Generate installer** (once; again after changing launcher name, icon or OS list): Launcher → Edit launcher →
    Settings → **Launcher build** → **Generate** in *Draft*. May take hours and currently may fail — if it does, report
    what PA shows and stop; nothing on the user's side fixes it. Windows: web + standalone, macOS: standalone only.
-5. When it's ready: **Get installer** in *Draft* → ask them to paste the link(s) here (step 6).
+6. When it's ready: **Get installer** in *Draft* → ask them to paste the link(s) here (step 6).
 
 The build is Published at upload. The launcher itself is separate: after Generate installer, test it in *Draft* and click **Publish** in the *Draft* section yourself. That reaches real players: say so plainly and never script it. For testers only, upload with `--stage draft` (pencil → **Set as draft** later).
+
+## 5b. Media folder: check it and hand over the game page checklist (optional)
+
+Build Loader uploads only game files. The launcher's pictures and texts are entered by hand in the account; there is no
+documented API or command for them. Never put media inside the game folder: it would be shipped to players as game
+files. Ask once, at the start: "Do you have a media folder (cover, icon, logo, screenshots, README.txt)? It stays
+outside the game folder." Expected layout, the same as the organizer ZIP:
+
+```
+media/  cover.png|jpg  icon.png  logo.png  screenshots/  README.txt  (covers/ optional)
+```
+
+1. Check it (advisory, never blocks the upload; use `python`/`py -3` on Windows if `python3` is missing):
+   `python3 "<skill-dir>/scripts/media_check.py" --dir "<media>"`. It prints `OK|WARN|MISSING <item>: …` and a final
+   `MEDIA_RESULT: OK|WARNINGS|MISSING`. Report the warnings in plain words and which file would fix each; sizes come
+   from the `game-media-requirements` skill. Never resize or upscale their art without being asked.
+2. After the upload, give a checklist with their real file names (Free to Play account → Distribution → Launcher →
+   Edit launcher → Games → Set up your game):
+   - **Game page customization**: Background image ← `cover`; Game logos ← `logo`. The form shows the exact sizes.
+   - **Game info** (per language, English is required): About the game ← the short description from `README.txt`;
+     Development studio ← team name; Link to game trailer ← the YouTube link; Minimum / Recommended system
+     requirements ← the lines from `README.txt`. Print these texts ready to paste.
+   - **Content** (optional): News, Image or Video tiles; images are 1120x630 (tile) or 1920x1080 (highlighted / popup).
+   - Save changes. They reach players only after the launcher is published; say that in one line.
+3. The **Executable files** tab is only for the start file and launch arguments, not for pictures.
+4. If a field is missing from `README.txt`, say which one and let them write it; do not invent descriptions.
 
 ## 6. Launcher build: download, check, install (stop point `launcher` only)
 
